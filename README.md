@@ -58,20 +58,7 @@ async function refreshAccessToken() {
 }
 ```
 
-### 2. 자정을 넘긴 공부 시간을 날짜별로 나누기
-
-밤 11시에 시작해 새벽 1시에 멈추면 2시간이 시작한 날에 모두 쌓입니다.
-일시정지할 때 공부 구간을 날짜 경계에서 잘라 저장해, 대시보드 히트맵이 실제 날짜와 맞도록 했습니다.
-
-```ts
-while (current < end) {
-  const segmentEnd = Math.min(endOfDay(current).getTime(), end);
-  // 날짜별로 공부 시간을 누적
-  current = segmentEnd;
-}
-```
-
-### 3. 서버 상태를 TanStack Query로 옮기기
+### 2. 서버 상태를 TanStack Query로 옮기기
 
 타이머, 할 일 목록, 대시보드, 랭킹, 프로필 수정의 서버 요청을 TanStack Query로 옮겼습니다.
 
